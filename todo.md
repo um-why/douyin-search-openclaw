@@ -3,7 +3,7 @@
 | 项 | 内容 |
 | --- | --- |
 | 审查日期 | 2026-11-03 |
-| 技能版本 | 1.5.2 |
+| 技能版本 | 1.5.3 |
 | 范围 | 本仓库 JS Skill（OpenClaw / Agent CLI）+ 对照后端 `D:\Git\guaikei\server`（REST + MCP） |
 | 用法 | 逐条处理后将 `[ ]` 改为 `[x]`，备注可写 PR / 提交 / 责任人 |
 | 建议顺序 | P0 → P1 → P2 → P3；Agent 可用性与契约稳定性优先于「加功能」 |
@@ -209,9 +209,8 @@ guaikei REST 异步任务（Create → 轮询 info / 或 MCP 内聚轮询）
 
 > 已完成并从清单移除：P2-3 aweme 抽取、P2-4/P2-5 成功路径 flush+先落盘。P2-12 热榜不落盘属已接受不对称，不再单列。
 
-- [ ] **P2-1 无自动化测试**  
-  - 应覆盖：`parseArgs`、`parseDecimalInteger`、`parseDouyinUser/Aweme`、`normalizeKeyword`/`isKeywordValid`、信封构建、`classifyPollError`、抽链 fixture（含「」边角）  
-  - 方向：`node:test` 或 jest；URL/分享文案 fixture 从现网样例脱敏沉淀；可选 mock HTTP 覆盖 0/1/14/15/401
+- [x] **P2-1 无自动化测试**  
+  - 备注：1.5.3 已加 `tests/`（args / URL·关键词 / backendCodes / dry-run·version）；`npm test` / `npm run check`
 
 - [x] **P2-2 无 `.gitignore`**  
   - 备注：已补 `logs/`、`.env*`、`node_modules/`、OS 垃圾等
@@ -220,8 +219,8 @@ guaikei REST 异步任务（Create → 轮询 info / 或 MCP 内聚轮询）
   - 本地联调困难  
   - 方向：`GUAIKEI_API_HOST` 可覆盖（默认 `www.guaikei.com`）；文档注明当前不支持自定义 `HTTPS_PROXY`/企业 TLS 拦截（Qwen **L5**）
 
-- [ ] **P2-7 无健康检查 / 版本命令**  
-  - 方向：`node src/douyin/search-cli.js --version` 与 `doctor`（检查 node 版本、TOKEN 格式、HTTPS 连通、不发起计费任务）；利于市场「首装失败率」
+- [x] **P2-7 无健康检查 / 版本命令**  
+  - 备注：1.5.3 已加 `--version` / `--doctor` / `--dry-run`
 
 - [ ] **P2-8 Schema 与运行时未做 CI 校验**  
   - `assets/*.schema.json` 与真实输出可能再漂移；代码从不加载 schema（Qwen **L6**）  
@@ -468,6 +467,7 @@ Skill 再完美也掩盖不了：入队失败、Cron 错位、支付幂等、Tok
 
 | 日期 | 说明 |
 | --- | --- |
+| 2026-11-30 | 1.5.3：对外文案去敏 + 快照口径 + `SECURITY.md`；工程闸门 B1–B6（不另升版本） |
 | 2026-11-23 | frontmatter：删 `keywords`/`category`，精简 `tags`；版本 1.5.2 |
 | 2026-11-14 | 信封顶层可选 `cost`（透传 REST 取数花费估算）；不升版本；热榜除外 |
 | 2026-11-14 | P2-17：默认不落盘；`--save` / `GUAIKEI_ENABLE_LOG=1` → TEMP `douyin-guaikei/logs/`；已同步 wx/xhs/ks/tt；不升版本 |
